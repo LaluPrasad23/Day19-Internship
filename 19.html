@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Responsive Examples</title>
+  <style>
+   
+    :root {
+      --primary-color: #007bff;
+      --font-size-base: 16px;
+      --heading-font-size: 3rem;
+      --btn-padding: 1em 2em;
+      --btn-radius: 5px;
+      --btn-color: white;
+      --section-spacing: 4rem;
+      --gap: 2rem;
+      --card-gap: 1.5rem;
+      --card-bg: #f9f9f9;
+      --card-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      --container-width: 1200px;
+      --side-padding: 1rem;
+      --font-scale: 1;
+    }
+
+    body {
+      font-size: calc(var(--font-size-base) * var(--font-scale));
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+   
+    .container {
+      font-size: 20px;
+      width: 90%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: var(--side-padding);
+    }
+
+    .paragraph {
+      font-size: 1.5em;
+      line-height: 1.5em;
+    }
+
+    h1 {
+      font-size: var(--heading-font-size);
+    }
+
+    .heading-responsive {
+      font-size: 5vw;
+    }
+
+    .full-height {
+      height: 100vh;
+      background: #e0e0e0;
+    }
+
+    .center-flex {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ccc;
+    }
+
+    .card {
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      padding: 2rem;
+      margin: 5%;
+    }
+
+    .responsive-img {
+      width: 80%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .button {
+      padding: var(--btn-padding);
+      border-radius: var(--btn-radius);
+      background-color: var(--primary-color);
+      color: var(--btn-color);
+      font-size: 1em;
+      border: none;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    
+    .layout {
+      display: flex;
+      gap: var(--gap);
+    }
+
+    .column {
+      flex: 1;
+      background: #f0f0f0;
+      padding: 1rem;
+    }
+
+    .navbar {
+      display: flex;
+      gap: 1rem;
+      background: #333;
+      padding: 1rem;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .section {
+      padding: var(--section-spacing);
+      background: #eee;
+    }
+
+    @media (max-width: 992px) {
+      .layout {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .responsive-heading {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 0.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hide-on-mobile {
+        display: none;
+      }
+
+      .navbar {
+        flex-direction: column;
+      }
+
+      .section {
+        background: #ddd;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      :root {
+        --font-scale: 0.875;
+      }
+    }
+
+    .dark-theme {
+      --primary-color: #222;
+      --card-bg: #333;
+      --card-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+      --btn-color: #fff;
+      background: #111;
+      color: #eee;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary-color: #00ccff;
+        --card-bg: #222;
+        --btn-color: #fff;
+      }
+
+      body {
+        background: #000;
+        color: #fff;
+      }
+    }
+
+    .responsive-width {
+      width: calc(100% - var(--gap));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Responsive Design Examples</h1>
+
+    <p class="paragraph">This paragraph uses font-size: 1.5em inside a 20px container.</p>
+
+    <h2 class="heading-responsive">Resize window to see 5vw responsive heading</h2>
+
+    <div class="full-height">Full viewport height section (100vh)</div>
+
+    <div class="center-flex">
+      <div>Centered with flex and min-height: 100vh</div>
+    </div>
+
+    <div class="card">Card with padding: 2rem and margin: 5%</div>
+
+    <img src="https://via.placeholder.com/600x300" class="responsive-img" alt="Responsive" />
+
+    <p class="paragraph">Paragraph with line-height: 1.5em for better readability.</p>
+
+    <button class="button">Responsive Button</button>
+
+    <div class="wrapper">
+      <p>Wrapper with max-width: 1200px and centered using margin auto</p>
+    </div>
+
+    <div class="layout">
+      <div class="column">Column 1</div>
+      <div class="column">Column 2</div>
+    </div>
+
+    <p class="responsive-heading">Responsive heading for small devices</p>
+
+    <img src="https://via.placeholder.com/600x300" class="hide-on-mobile" alt="Hidden on Mobile" />
+
+    <nav class="navbar">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <section class="section">Section with adaptive background color</section>
+
+    <div class="responsive-width">Width: calc(100% - var(--gap))</div>
+
+    <div class="card">Card with reused variables</div>
+
+    <div class="dark-theme">
+      <p>Dark theme card using overridden variables.</p>
+    </div>
+
+  </div>
+</body>
+</html>
